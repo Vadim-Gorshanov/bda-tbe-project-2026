@@ -1,0 +1,737 @@
+area_code,area,year,cases,population,population_imputed,incidence_per_100k
+HVA01,East Uusimaa wellbeing services county,1995,0,86474,0,0.0
+HVA01,East Uusimaa wellbeing services county,1996,0,86942,0,0.0
+HVA01,East Uusimaa wellbeing services county,1997,0,87287,0,0.0
+HVA01,East Uusimaa wellbeing services county,1998,0,88159,0,0.0
+HVA01,East Uusimaa wellbeing services county,1999,0,89094,0,0.0
+HVA01,East Uusimaa wellbeing services county,2000,1,89604,0,1.12
+HVA01,East Uusimaa wellbeing services county,2001,0,90201,0,0.0
+HVA01,East Uusimaa wellbeing services county,2002,0,90934,0,0.0
+HVA01,East Uusimaa wellbeing services county,2003,0,91689,0,0.0
+HVA01,East Uusimaa wellbeing services county,2004,0,92442,0,0.0
+HVA01,East Uusimaa wellbeing services county,2005,1,92933,0,1.08
+HVA01,East Uusimaa wellbeing services county,2006,0,93853,0,0.0
+HVA01,East Uusimaa wellbeing services county,2007,0,94755,0,0.0
+HVA01,East Uusimaa wellbeing services county,2008,1,93491,0,1.07
+HVA01,East Uusimaa wellbeing services county,2009,0,93966,0,0.0
+HVA01,East Uusimaa wellbeing services county,2010,0,94382,0,0.0
+HVA01,East Uusimaa wellbeing services county,2011,2,94694,0,2.11
+HVA01,East Uusimaa wellbeing services county,2012,2,95142,0,2.1
+HVA01,East Uusimaa wellbeing services county,2013,0,95667,0,0.0
+HVA01,East Uusimaa wellbeing services county,2014,0,96083,0,0.0
+HVA01,East Uusimaa wellbeing services county,2015,1,96456,0,1.04
+HVA01,East Uusimaa wellbeing services county,2016,2,97033,0,2.06
+HVA01,East Uusimaa wellbeing services county,2017,1,97159,0,1.03
+HVA01,East Uusimaa wellbeing services county,2018,0,97263,0,0.0
+HVA01,East Uusimaa wellbeing services county,2019,1,97613,0,1.02
+HVA01,East Uusimaa wellbeing services county,2020,0,98254,0,0.0
+HVA01,East Uusimaa wellbeing services county,2021,3,99073,0,3.03
+HVA01,East Uusimaa wellbeing services county,2022,0,98972,0,0.0
+HVA01,East Uusimaa wellbeing services county,2023,4,98987,0,4.04
+HVA01,East Uusimaa wellbeing services county,2024,4,99415,0,4.02
+HVA01,East Uusimaa wellbeing services county,2025,7,99584,0,7.03
+HVA02,Central Uusimaa wellbeing services county,1995,0,153809,0,0.0
+HVA02,Central Uusimaa wellbeing services county,1996,0,155008,0,0.0
+HVA02,Central Uusimaa wellbeing services county,1997,0,156988,0,0.0
+HVA02,Central Uusimaa wellbeing services county,1998,1,159049,0,0.63
+HVA02,Central Uusimaa wellbeing services county,1999,0,161691,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2000,0,164280,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2001,0,167154,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2002,0,169309,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2003,0,172063,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2004,2,174400,0,1.15
+HVA02,Central Uusimaa wellbeing services county,2005,0,176620,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2006,0,178880,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2007,0,181136,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2008,0,183086,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2009,0,185186,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2010,1,186402,0,0.54
+HVA02,Central Uusimaa wellbeing services county,2011,0,187762,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2012,0,189508,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2013,0,191123,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2014,0,192300,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2015,3,193529,0,1.55
+HVA02,Central Uusimaa wellbeing services county,2016,0,194684,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2017,0,196040,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2018,3,196997,0,1.52
+HVA02,Central Uusimaa wellbeing services county,2019,0,197529,0,0.0
+HVA02,Central Uusimaa wellbeing services county,2020,3,199330,0,1.51
+HVA02,Central Uusimaa wellbeing services county,2021,4,201854,0,1.98
+HVA02,Central Uusimaa wellbeing services county,2022,4,203192,0,1.97
+HVA02,Central Uusimaa wellbeing services county,2023,1,205444,0,0.49
+HVA02,Central Uusimaa wellbeing services county,2024,4,207070,0,1.93
+HVA02,Central Uusimaa wellbeing services county,2025,3,207551,0,1.45
+HVA03,West Uusimaa wellbeing services county,1995,0,349501,0,0.0
+HVA03,West Uusimaa wellbeing services county,1996,2,354922,0,0.56
+HVA03,West Uusimaa wellbeing services county,1997,0,360224,0,0.0
+HVA03,West Uusimaa wellbeing services county,1998,0,365335,0,0.0
+HVA03,West Uusimaa wellbeing services county,1999,0,371281,0,0.0
+HVA03,West Uusimaa wellbeing services county,2000,3,376100,0,0.8
+HVA03,West Uusimaa wellbeing services county,2001,2,381114,0,0.52
+HVA03,West Uusimaa wellbeing services county,2002,1,387380,0,0.26
+HVA03,West Uusimaa wellbeing services county,2003,0,391578,0,0.0
+HVA03,West Uusimaa wellbeing services county,2004,2,396722,0,0.5
+HVA03,West Uusimaa wellbeing services county,2005,2,402800,0,0.5
+HVA03,West Uusimaa wellbeing services county,2006,0,408183,0,0.0
+HVA03,West Uusimaa wellbeing services county,2007,3,413594,0,0.73
+HVA03,West Uusimaa wellbeing services county,2008,2,419359,0,0.48
+HVA03,West Uusimaa wellbeing services county,2009,2,423571,0,0.47
+HVA03,West Uusimaa wellbeing services county,2010,1,428639,0,0.23
+HVA03,West Uusimaa wellbeing services county,2011,5,433668,0,1.15
+HVA03,West Uusimaa wellbeing services county,2012,5,438414,0,1.14
+HVA03,West Uusimaa wellbeing services county,2013,5,443008,0,1.13
+HVA03,West Uusimaa wellbeing services county,2014,8,448170,0,1.79
+HVA03,West Uusimaa wellbeing services county,2015,14,452170,0,3.1
+HVA03,West Uusimaa wellbeing services county,2016,11,456543,0,2.41
+HVA03,West Uusimaa wellbeing services county,2017,14,460572,0,3.04
+HVA03,West Uusimaa wellbeing services county,2018,25,464302,0,5.38
+HVA03,West Uusimaa wellbeing services county,2019,20,470217,0,4.25
+HVA03,West Uusimaa wellbeing services county,2020,21,473838,0,4.43
+HVA03,West Uusimaa wellbeing services county,2021,49,478919,0,10.23
+HVA03,West Uusimaa wellbeing services county,2022,31,486346,0,6.37
+HVA03,West Uusimaa wellbeing services county,2023,49,494952,0,9.9
+HVA03,West Uusimaa wellbeing services county,2024,53,502067,0,10.56
+HVA03,West Uusimaa wellbeing services county,2025,54,506379,0,10.66
+HVA04,Vantaa and Kerava wellbeing services county,1995,0,195865,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,1996,0,198318,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,1997,0,201127,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,1998,0,203774,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,1999,0,206523,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2000,0,208741,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2001,0,210338,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2002,0,212599,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2003,0,215209,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2004,0,216790,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2005,0,218825,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2006,0,222016,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2007,0,225703,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2008,0,228943,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2009,1,231469,0,0.43
+HVA04,Vantaa and Kerava wellbeing services county,2010,2,234337,0,0.85
+HVA04,Vantaa and Kerava wellbeing services county,2011,2,237550,0,0.84
+HVA04,Vantaa and Kerava wellbeing services county,2012,1,239803,0,0.42
+HVA04,Vantaa and Kerava wellbeing services county,2013,0,243011,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2014,0,246120,0,0.0
+HVA04,Vantaa and Kerava wellbeing services county,2015,2,249898,0,0.8
+HVA04,Vantaa and Kerava wellbeing services county,2016,2,254852,0,0.78
+HVA04,Vantaa and Kerava wellbeing services county,2017,3,258581,0,1.16
+HVA04,Vantaa and Kerava wellbeing services county,2018,1,264420,0,0.38
+HVA04,Vantaa and Kerava wellbeing services county,2019,1,270531,0,0.37
+HVA04,Vantaa and Kerava wellbeing services county,2020,1,274336,0,0.36
+HVA04,Vantaa and Kerava wellbeing services county,2021,9,276438,0,3.26
+HVA04,Vantaa and Kerava wellbeing services county,2022,3,280495,0,1.07
+HVA04,Vantaa and Kerava wellbeing services county,2023,5,285654,0,1.75
+HVA04,Vantaa and Kerava wellbeing services county,2024,1,289730,0,0.35
+HVA04,Vantaa and Kerava wellbeing services county,2025,5,291723,0,1.71
+HVA05,Southwest Finland wellbeing services county,1995,1,435119,0,0.23
+HVA05,Southwest Finland wellbeing services county,1996,0,437491,0,0.0
+HVA05,Southwest Finland wellbeing services county,1997,2,439973,0,0.45
+HVA05,Southwest Finland wellbeing services county,1998,3,443050,0,0.68
+HVA05,Southwest Finland wellbeing services county,1999,1,445542,0,0.22
+HVA05,Southwest Finland wellbeing services county,2000,4,447103,0,0.89
+HVA05,Southwest Finland wellbeing services county,2001,5,449293,0,1.11
+HVA05,Southwest Finland wellbeing services county,2002,4,450968,0,0.89
+HVA05,Southwest Finland wellbeing services county,2003,1,452444,0,0.22
+HVA05,Southwest Finland wellbeing services county,2004,1,453745,0,0.22
+HVA05,Southwest Finland wellbeing services county,2005,1,455584,0,0.22
+HVA05,Southwest Finland wellbeing services county,2006,4,457789,0,0.87
+HVA05,Southwest Finland wellbeing services county,2007,2,459235,0,0.44
+HVA05,Southwest Finland wellbeing services county,2008,3,461177,0,0.65
+HVA05,Southwest Finland wellbeing services county,2009,6,462914,0,1.3
+HVA05,Southwest Finland wellbeing services county,2010,5,465183,0,1.07
+HVA05,Southwest Finland wellbeing services county,2011,10,467217,0,2.14
+HVA05,Southwest Finland wellbeing services county,2012,7,468936,0,1.49
+HVA05,Southwest Finland wellbeing services county,2013,3,470880,0,0.64
+HVA05,Southwest Finland wellbeing services county,2014,10,472725,0,2.12
+HVA05,Southwest Finland wellbeing services county,2015,14,474323,0,2.95
+HVA05,Southwest Finland wellbeing services county,2016,16,475543,0,3.36
+HVA05,Southwest Finland wellbeing services county,2017,24,477677,0,5.02
+HVA05,Southwest Finland wellbeing services county,2018,14,478582,0,2.93
+HVA05,Southwest Finland wellbeing services county,2019,10,479341,0,2.09
+HVA05,Southwest Finland wellbeing services county,2020,12,481403,0,2.49
+HVA05,Southwest Finland wellbeing services county,2021,16,483477,0,3.31
+HVA05,Southwest Finland wellbeing services county,2022,21,485567,0,4.32
+HVA05,Southwest Finland wellbeing services county,2023,31,490786,0,6.32
+HVA05,Southwest Finland wellbeing services county,2024,22,494819,0,4.45
+HVA05,Southwest Finland wellbeing services county,2025,27,497800,0,5.42
+HVA06,Satakunta wellbeing services county,1995,0,239255,0,0.0
+HVA06,Satakunta wellbeing services county,1996,0,238057,0,0.0
+HVA06,Satakunta wellbeing services county,1997,0,236818,0,0.0
+HVA06,Satakunta wellbeing services county,1998,0,235662,0,0.0
+HVA06,Satakunta wellbeing services county,1999,1,234233,0,0.43
+HVA06,Satakunta wellbeing services county,2000,1,232569,0,0.43
+HVA06,Satakunta wellbeing services county,2001,0,231307,0,0.0
+HVA06,Satakunta wellbeing services county,2002,2,230480,0,0.87
+HVA06,Satakunta wellbeing services county,2003,0,229910,0,0.0
+HVA06,Satakunta wellbeing services county,2004,1,229389,0,0.44
+HVA06,Satakunta wellbeing services county,2005,0,228675,0,0.0
+HVA06,Satakunta wellbeing services county,2006,0,228051,0,0.0
+HVA06,Satakunta wellbeing services county,2007,0,227131,0,0.0
+HVA06,Satakunta wellbeing services county,2008,0,226358,0,0.0
+HVA06,Satakunta wellbeing services county,2009,0,226116,0,0.0
+HVA06,Satakunta wellbeing services county,2010,0,225762,0,0.0
+HVA06,Satakunta wellbeing services county,2011,0,225302,0,0.0
+HVA06,Satakunta wellbeing services county,2012,1,224934,0,0.44
+HVA06,Satakunta wellbeing services county,2013,1,224556,0,0.45
+HVA06,Satakunta wellbeing services county,2014,1,223983,0,0.45
+HVA06,Satakunta wellbeing services county,2015,1,222957,0,0.45
+HVA06,Satakunta wellbeing services county,2016,1,221740,0,0.45
+HVA06,Satakunta wellbeing services county,2017,1,220398,0,0.45
+HVA06,Satakunta wellbeing services county,2018,0,218624,0,0.0
+HVA06,Satakunta wellbeing services county,2019,0,216752,0,0.0
+HVA06,Satakunta wellbeing services county,2020,1,215416,0,0.46
+HVA06,Satakunta wellbeing services county,2021,0,214281,0,0.0
+HVA06,Satakunta wellbeing services county,2022,5,212556,0,2.35
+HVA06,Satakunta wellbeing services county,2023,5,211740,0,2.36
+HVA06,Satakunta wellbeing services county,2024,3,211261,0,1.42
+HVA06,Satakunta wellbeing services county,2025,5,210112,0,2.38
+HVA07,Kanta-Häme wellbeing services county,1995,0,164937,0,0.0
+HVA07,Kanta-Häme wellbeing services county,1996,0,164892,0,0.0
+HVA07,Kanta-Häme wellbeing services county,1997,0,165026,0,0.0
+HVA07,Kanta-Häme wellbeing services county,1998,0,164914,0,0.0
+HVA07,Kanta-Häme wellbeing services county,1999,0,165190,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2000,0,165307,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2001,0,165509,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2002,0,165886,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2003,0,166648,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2004,0,167630,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2005,0,168381,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2006,2,169952,0,1.18
+HVA07,Kanta-Häme wellbeing services county,2007,0,171449,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2008,1,173041,0,0.58
+HVA07,Kanta-Häme wellbeing services county,2009,0,173828,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2010,0,174555,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2011,1,175230,0,0.57
+HVA07,Kanta-Häme wellbeing services county,2012,0,175472,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2013,0,175481,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2014,0,175350,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2015,0,174710,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2016,2,173781,0,1.15
+HVA07,Kanta-Häme wellbeing services county,2017,0,172720,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2018,1,171364,0,0.58
+HVA07,Kanta-Häme wellbeing services county,2019,1,170925,0,0.59
+HVA07,Kanta-Häme wellbeing services county,2020,0,170577,0,0.0
+HVA07,Kanta-Häme wellbeing services county,2021,1,170213,0,0.59
+HVA07,Kanta-Häme wellbeing services county,2022,1,169537,0,0.59
+HVA07,Kanta-Häme wellbeing services county,2023,1,169547,0,0.59
+HVA07,Kanta-Häme wellbeing services county,2024,3,169455,0,1.77
+HVA07,Kanta-Häme wellbeing services county,2025,3,168957,0,1.78
+HVA08,Pirkanmaa wellbeing services county,1995,0,440734,0,0.0
+HVA08,Pirkanmaa wellbeing services county,1996,0,443065,0,0.0
+HVA08,Pirkanmaa wellbeing services county,1997,0,445536,0,0.0
+HVA08,Pirkanmaa wellbeing services county,1998,0,448045,0,0.0
+HVA08,Pirkanmaa wellbeing services county,1999,1,450548,0,0.22
+HVA08,Pirkanmaa wellbeing services county,2000,1,453319,0,0.22
+HVA08,Pirkanmaa wellbeing services county,2001,0,456934,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2002,1,460103,0,0.22
+HVA08,Pirkanmaa wellbeing services county,2003,2,463330,0,0.43
+HVA08,Pirkanmaa wellbeing services county,2004,1,467424,0,0.21
+HVA08,Pirkanmaa wellbeing services county,2005,1,471409,0,0.21
+HVA08,Pirkanmaa wellbeing services county,2006,1,476221,0,0.21
+HVA08,Pirkanmaa wellbeing services county,2007,0,480634,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2008,0,484638,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2009,1,488295,0,0.2
+HVA08,Pirkanmaa wellbeing services county,2010,0,491746,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2011,0,495242,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2012,0,499006,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2013,3,502575,0,0.6
+HVA08,Pirkanmaa wellbeing services county,2014,0,505756,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2015,0,508448,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2016,0,511642,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2017,0,514333,0,0.0
+HVA08,Pirkanmaa wellbeing services county,2018,1,517333,0,0.19
+HVA08,Pirkanmaa wellbeing services county,2019,5,519872,0,0.96
+HVA08,Pirkanmaa wellbeing services county,2020,2,522852,0,0.38
+HVA08,Pirkanmaa wellbeing services county,2021,3,527478,0,0.57
+HVA08,Pirkanmaa wellbeing services county,2022,6,532671,0,1.13
+HVA08,Pirkanmaa wellbeing services county,2023,3,539309,0,0.56
+HVA08,Pirkanmaa wellbeing services county,2024,3,545406,0,0.55
+HVA08,Pirkanmaa wellbeing services county,2025,3,548910,0,0.55
+HVA09,Päijät-Häme wellbeing services county,1995,0,205973,0,0.0
+HVA09,Päijät-Häme wellbeing services county,1996,0,205394,0,0.0
+HVA09,Päijät-Häme wellbeing services county,1997,0,205338,0,0.0
+HVA09,Päijät-Häme wellbeing services county,1998,0,205030,0,0.0
+HVA09,Päijät-Häme wellbeing services county,1999,0,204858,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2000,0,204912,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2001,0,205071,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2002,0,205464,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2003,0,205755,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2004,0,206021,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2005,0,206240,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2006,0,206481,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2007,0,207269,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2008,0,207940,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2009,0,208331,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2010,0,208777,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2011,1,209238,0,0.48
+HVA09,Päijät-Häme wellbeing services county,2012,0,209503,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2013,0,209405,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2014,0,208959,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2015,1,208525,0,0.48
+HVA09,Päijät-Häme wellbeing services county,2016,0,208574,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2017,0,208048,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2018,1,207394,0,0.48
+HVA09,Päijät-Häme wellbeing services county,2019,0,206315,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2020,1,205771,0,0.49
+HVA09,Päijät-Häme wellbeing services county,2021,1,205124,0,0.49
+HVA09,Päijät-Häme wellbeing services county,2022,0,204528,0,0.0
+HVA09,Päijät-Häme wellbeing services county,2023,3,204479,0,1.47
+HVA09,Päijät-Häme wellbeing services county,2024,2,204635,0,0.98
+HVA09,Päijät-Häme wellbeing services county,2025,6,204522,0,2.93
+HVA10,Kymenlaakso wellbeing services county,1995,0,184595,0,0.0
+HVA10,Kymenlaakso wellbeing services county,1996,0,183819,0,0.0
+HVA10,Kymenlaakso wellbeing services county,1997,0,182942,0,0.0
+HVA10,Kymenlaakso wellbeing services county,1998,0,182215,0,0.0
+HVA10,Kymenlaakso wellbeing services county,1999,0,181122,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2000,0,179940,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2001,0,179292,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2002,0,178735,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2003,0,178341,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2004,0,178205,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2005,0,177931,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2006,0,176995,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2007,0,176356,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2008,0,175661,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2009,1,175556,0,0.57
+HVA10,Kymenlaakso wellbeing services county,2010,1,175377,0,0.57
+HVA10,Kymenlaakso wellbeing services county,2011,0,174827,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2012,2,174466,0,1.15
+HVA10,Kymenlaakso wellbeing services county,2013,0,173864,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2014,3,172908,0,1.74
+HVA10,Kymenlaakso wellbeing services county,2015,2,171778,0,1.16
+HVA10,Kymenlaakso wellbeing services county,2016,1,170770,0,0.59
+HVA10,Kymenlaakso wellbeing services county,2017,1,168691,0,0.59
+HVA10,Kymenlaakso wellbeing services county,2018,0,166623,0,0.0
+HVA10,Kymenlaakso wellbeing services county,2019,1,164456,0,0.61
+HVA10,Kymenlaakso wellbeing services county,2020,2,162812,0,1.23
+HVA10,Kymenlaakso wellbeing services county,2021,2,161391,0,1.24
+HVA10,Kymenlaakso wellbeing services county,2022,4,159488,0,2.51
+HVA10,Kymenlaakso wellbeing services county,2023,3,158658,0,1.89
+HVA10,Kymenlaakso wellbeing services county,2024,3,157442,0,1.91
+HVA10,Kymenlaakso wellbeing services county,2025,11,156198,0,7.04
+HVA11,South Karelia wellbeing services county,1995,0,138678,0,0.0
+HVA11,South Karelia wellbeing services county,1996,0,138163,0,0.0
+HVA11,South Karelia wellbeing services county,1997,2,137944,0,1.45
+HVA11,South Karelia wellbeing services county,1998,1,137238,0,0.73
+HVA11,South Karelia wellbeing services county,1999,0,136525,0,0.0
+HVA11,South Karelia wellbeing services county,2000,1,136299,0,0.73
+HVA11,South Karelia wellbeing services county,2001,0,136161,0,0.0
+HVA11,South Karelia wellbeing services county,2002,0,135840,0,0.0
+HVA11,South Karelia wellbeing services county,2003,3,135458,0,2.21
+HVA11,South Karelia wellbeing services county,2004,0,134962,0,0.0
+HVA11,South Karelia wellbeing services county,2005,1,134786,0,0.74
+HVA11,South Karelia wellbeing services county,2006,4,134441,0,2.98
+HVA11,South Karelia wellbeing services county,2007,2,133899,0,1.49
+HVA11,South Karelia wellbeing services county,2008,1,133647,0,0.75
+HVA11,South Karelia wellbeing services county,2009,3,133210,0,2.25
+HVA11,South Karelia wellbeing services county,2010,4,132899,0,3.01
+HVA11,South Karelia wellbeing services county,2011,1,132527,0,0.75
+HVA11,South Karelia wellbeing services county,2012,2,132355,0,1.51
+HVA11,South Karelia wellbeing services county,2013,3,132252,0,2.27
+HVA11,South Karelia wellbeing services county,2014,8,131764,0,6.07
+HVA11,South Karelia wellbeing services county,2015,8,131155,0,6.1
+HVA11,South Karelia wellbeing services county,2016,5,130506,0,3.83
+HVA11,South Karelia wellbeing services county,2017,4,129865,0,3.08
+HVA11,South Karelia wellbeing services county,2018,4,128756,0,3.11
+HVA11,South Karelia wellbeing services county,2019,5,127757,0,3.91
+HVA11,South Karelia wellbeing services county,2020,2,126921,0,1.58
+HVA11,South Karelia wellbeing services county,2021,8,126107,0,6.34
+HVA11,South Karelia wellbeing services county,2022,3,125353,0,2.39
+HVA11,South Karelia wellbeing services county,2023,12,125162,0,9.59
+HVA11,South Karelia wellbeing services county,2024,5,125083,0,4.0
+HVA11,South Karelia wellbeing services county,2025,6,124238,0,4.83
+HVA12,South Savo wellbeing services county,1995,1,162033,0,0.62
+HVA12,South Savo wellbeing services county,1996,0,161128,0,0.0
+HVA12,South Savo wellbeing services county,1997,0,160077,0,0.0
+HVA12,South Savo wellbeing services county,1998,0,158725,0,0.0
+HVA12,South Savo wellbeing services county,1999,0,157334,0,0.0
+HVA12,South Savo wellbeing services county,2000,1,156117,0,0.64
+HVA12,South Savo wellbeing services county,2001,0,154978,0,0.0
+HVA12,South Savo wellbeing services county,2002,0,153864,0,0.0
+HVA12,South Savo wellbeing services county,2003,0,152965,0,0.0
+HVA12,South Savo wellbeing services county,2004,0,152171,0,0.0
+HVA12,South Savo wellbeing services county,2005,1,151395,0,0.66
+HVA12,South Savo wellbeing services county,2006,0,150471,0,0.0
+HVA12,South Savo wellbeing services county,2007,0,149032,0,0.0
+HVA12,South Savo wellbeing services county,2008,0,147892,0,0.0
+HVA12,South Savo wellbeing services county,2009,0,146979,0,0.0
+HVA12,South Savo wellbeing services county,2010,0,146166,0,0.0
+HVA12,South Savo wellbeing services county,2011,1,145353,0,0.69
+HVA12,South Savo wellbeing services county,2012,1,144393,0,0.69
+HVA12,South Savo wellbeing services county,2013,0,143638,0,0.0
+HVA12,South Savo wellbeing services county,2014,0,142746,0,0.0
+HVA12,South Savo wellbeing services county,2015,0,141621,0,0.0
+HVA12,South Savo wellbeing services county,2016,0,140422,0,0.0
+HVA12,South Savo wellbeing services county,2017,0,138822,0,0.0
+HVA12,South Savo wellbeing services county,2018,2,136474,0,1.47
+HVA12,South Savo wellbeing services county,2019,1,134314,0,0.74
+HVA12,South Savo wellbeing services county,2020,1,132702,0,0.75
+HVA12,South Savo wellbeing services county,2021,0,131688,0,0.0
+HVA12,South Savo wellbeing services county,2022,0,130451,0,0.0
+HVA12,South Savo wellbeing services county,2023,1,129914,0,0.77
+HVA12,South Savo wellbeing services county,2024,2,129376,0,1.55
+HVA12,South Savo wellbeing services county,2025,2,128144,0,1.56
+HVA13,North Savo wellbeing services county,1995,1,266308,0,0.38
+HVA13,North Savo wellbeing services county,1996,0,265644,0,0.0
+HVA13,North Savo wellbeing services county,1997,0,264578,0,0.0
+HVA13,North Savo wellbeing services county,1998,0,262946,0,0.0
+HVA13,North Savo wellbeing services county,1999,0,261393,0,0.0
+HVA13,North Savo wellbeing services county,2000,2,259639,0,0.77
+HVA13,North Savo wellbeing services county,2001,0,258664,0,0.0
+HVA13,North Savo wellbeing services county,2002,0,257728,0,0.0
+HVA13,North Savo wellbeing services county,2003,0,257079,0,0.0
+HVA13,North Savo wellbeing services county,2004,0,256740,0,0.0
+HVA13,North Savo wellbeing services county,2005,0,255683,0,0.0
+HVA13,North Savo wellbeing services county,2006,0,255094,0,0.0
+HVA13,North Savo wellbeing services county,2007,0,254367,0,0.0
+HVA13,North Savo wellbeing services county,2008,1,253899,0,0.39
+HVA13,North Savo wellbeing services county,2009,2,253605,0,0.79
+HVA13,North Savo wellbeing services county,2010,2,253337,0,0.79
+HVA13,North Savo wellbeing services county,2011,0,253472,0,0.0
+HVA13,North Savo wellbeing services county,2012,0,253524,0,0.0
+HVA13,North Savo wellbeing services county,2013,0,253643,0,0.0
+HVA13,North Savo wellbeing services county,2014,3,253585,0,1.18
+HVA13,North Savo wellbeing services county,2015,2,253239,0,0.79
+HVA13,North Savo wellbeing services county,2016,0,252815,0,0.0
+HVA13,North Savo wellbeing services county,2017,1,251570,0,0.4
+HVA13,North Savo wellbeing services county,2018,2,250414,0,0.8
+HVA13,North Savo wellbeing services county,2019,1,249003,0,0.4
+HVA13,North Savo wellbeing services county,2020,2,248265,0,0.81
+HVA13,North Savo wellbeing services county,2021,2,248363,0,0.81
+HVA13,North Savo wellbeing services county,2022,5,247689,0,2.02
+HVA13,North Savo wellbeing services county,2023,7,248190,0,2.82
+HVA13,North Savo wellbeing services county,2024,18,248815,0,7.23
+HVA13,North Savo wellbeing services county,2025,12,248512,0,4.83
+HVA14,North Karelia wellbeing services county,1995,0,182336,0,0.0
+HVA14,North Karelia wellbeing services county,1996,0,181160,0,0.0
+HVA14,North Karelia wellbeing services county,1997,0,179977,0,0.0
+HVA14,North Karelia wellbeing services county,1998,0,178441,0,0.0
+HVA14,North Karelia wellbeing services county,1999,0,177238,0,0.0
+HVA14,North Karelia wellbeing services county,2000,0,176187,0,0.0
+HVA14,North Karelia wellbeing services county,2001,0,175322,0,0.0
+HVA14,North Karelia wellbeing services county,2002,0,174236,0,0.0
+HVA14,North Karelia wellbeing services county,2003,0,173580,0,0.0
+HVA14,North Karelia wellbeing services county,2004,0,173018,0,0.0
+HVA14,North Karelia wellbeing services county,2005,0,172633,0,0.0
+HVA14,North Karelia wellbeing services county,2006,0,171758,0,0.0
+HVA14,North Karelia wellbeing services county,2007,0,170896,0,0.0
+HVA14,North Karelia wellbeing services county,2008,0,170194,0,0.0
+HVA14,North Karelia wellbeing services county,2009,0,169937,0,0.0
+HVA14,North Karelia wellbeing services county,2010,0,169778,0,0.0
+HVA14,North Karelia wellbeing services county,2011,1,169733,0,0.59
+HVA14,North Karelia wellbeing services county,2012,1,169496,0,0.59
+HVA14,North Karelia wellbeing services county,2013,1,169112,0,0.59
+HVA14,North Karelia wellbeing services county,2014,1,168896,0,0.59
+HVA14,North Karelia wellbeing services county,2015,1,168329,0,0.59
+HVA14,North Karelia wellbeing services county,2016,1,167599,0,0.6
+HVA14,North Karelia wellbeing services county,2017,0,166441,0,0.0
+HVA14,North Karelia wellbeing services county,2018,0,165569,0,0.0
+HVA14,North Karelia wellbeing services county,2019,3,164465,0,1.82
+HVA14,North Karelia wellbeing services county,2020,4,163537,0,2.45
+HVA14,North Karelia wellbeing services county,2021,4,163281,0,2.45
+HVA14,North Karelia wellbeing services county,2022,9,162540,0,5.54
+HVA14,North Karelia wellbeing services county,2023,6,162321,0,3.7
+HVA14,North Karelia wellbeing services county,2024,2,162091,0,1.23
+HVA14,North Karelia wellbeing services county,2025,3,161418,0,1.86
+HVA15,Central Finland wellbeing services county,1995,0,259778,0,0.0
+HVA15,Central Finland wellbeing services county,1996,0,260835,0,0.0
+HVA15,Central Finland wellbeing services county,1997,0,261559,0,0.0
+HVA15,Central Finland wellbeing services county,1998,0,261754,0,0.0
+HVA15,Central Finland wellbeing services county,1999,0,262106,0,0.0
+HVA15,Central Finland wellbeing services county,2000,0,262710,0,0.0
+HVA15,Central Finland wellbeing services county,2001,0,263574,0,0.0
+HVA15,Central Finland wellbeing services county,2002,0,263889,0,0.0
+HVA15,Central Finland wellbeing services county,2003,1,264936,0,0.38
+HVA15,Central Finland wellbeing services county,2004,0,266047,0,0.0
+HVA15,Central Finland wellbeing services county,2005,0,266770,0,0.0
+HVA15,Central Finland wellbeing services county,2006,0,266905,0,0.0
+HVA15,Central Finland wellbeing services county,2007,0,267998,0,0.0
+HVA15,Central Finland wellbeing services county,2008,0,269108,0,0.0
+HVA15,Central Finland wellbeing services county,2009,0,270195,0,0.0
+HVA15,Central Finland wellbeing services county,2010,0,271083,0,0.0
+HVA15,Central Finland wellbeing services county,2011,0,271874,0,0.0
+HVA15,Central Finland wellbeing services county,2012,0,272723,0,0.0
+HVA15,Central Finland wellbeing services county,2013,1,272911,0,0.37
+HVA15,Central Finland wellbeing services county,2014,0,272986,0,0.0
+HVA15,Central Finland wellbeing services county,2015,0,273446,0,0.0
+HVA15,Central Finland wellbeing services county,2016,1,273910,0,0.37
+HVA15,Central Finland wellbeing services county,2017,0,273779,0,0.0
+HVA15,Central Finland wellbeing services county,2018,1,273283,0,0.37
+HVA15,Central Finland wellbeing services county,2019,0,272898,0,0.0
+HVA15,Central Finland wellbeing services county,2020,0,272617,0,0.0
+HVA15,Central Finland wellbeing services county,2021,1,272683,0,0.37
+HVA15,Central Finland wellbeing services county,2022,1,272437,0,0.37
+HVA15,Central Finland wellbeing services county,2023,1,273271,0,0.37
+HVA15,Central Finland wellbeing services county,2024,4,274112,0,1.46
+HVA15,Central Finland wellbeing services county,2025,3,273731,0,1.1
+HVA16,South Ostrobothnia wellbeing services county,1995,0,206136,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,1996,0,205108,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,1997,0,203907,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,1998,0,202935,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,1999,0,202002,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2000,0,200766,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2001,0,199639,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2002,0,199190,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2003,0,199019,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2004,0,199150,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2005,0,198856,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2006,0,198626,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2007,0,198831,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2008,0,198502,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2009,0,198477,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2010,0,198469,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2011,0,198671,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2012,0,198944,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2013,1,198831,0,0.5
+HVA16,South Ostrobothnia wellbeing services county,2014,0,198242,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2015,0,197371,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2016,0,196572,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2017,0,195583,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2018,1,194316,0,0.51
+HVA16,South Ostrobothnia wellbeing services county,2019,0,193207,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2020,0,192150,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2021,1,191762,0,0.52
+HVA16,South Ostrobothnia wellbeing services county,2022,0,190774,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2023,1,190539,0,0.52
+HVA16,South Ostrobothnia wellbeing services county,2024,0,189929,0,0.0
+HVA16,South Ostrobothnia wellbeing services county,2025,0,189474,0,0.0
+HVA17,Ostrobothnia wellbeing services county,1995,0,168888,0,0.0
+HVA17,Ostrobothnia wellbeing services county,1996,0,169019,0,0.0
+HVA17,Ostrobothnia wellbeing services county,1997,0,168964,0,0.0
+HVA17,Ostrobothnia wellbeing services county,1998,0,168867,0,0.0
+HVA17,Ostrobothnia wellbeing services county,1999,1,168326,0,0.59
+HVA17,Ostrobothnia wellbeing services county,2000,0,168077,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2001,0,167986,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2002,0,167921,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2003,0,168046,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2004,0,168361,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2005,0,168583,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2006,1,169170,0,0.59
+HVA17,Ostrobothnia wellbeing services county,2007,2,169971,0,1.18
+HVA17,Ostrobothnia wellbeing services county,2008,0,170994,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2009,0,172085,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2010,3,172981,0,1.73
+HVA17,Ostrobothnia wellbeing services county,2011,3,174170,0,1.72
+HVA17,Ostrobothnia wellbeing services county,2012,1,174777,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2013,1,175530,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2014,0,176314,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2015,0,176894,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2016,1,176729,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2017,1,176272,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2018,2,176193,0,1.14
+HVA17,Ostrobothnia wellbeing services county,2019,0,175923,0,0.0
+HVA17,Ostrobothnia wellbeing services county,2020,1,175816,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2021,2,176041,0,1.14
+HVA17,Ostrobothnia wellbeing services county,2022,1,176323,0,0.57
+HVA17,Ostrobothnia wellbeing services county,2023,7,177602,0,3.94
+HVA17,Ostrobothnia wellbeing services county,2024,2,178749,0,1.12
+HVA17,Ostrobothnia wellbeing services county,2025,1,179555,0,0.56
+HVA18,Central Ostrobothnia wellbeing services county,1995,0,69539,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,1996,0,69213,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,1997,1,69021,0,1.45
+HVA18,Central Ostrobothnia wellbeing services county,1998,1,68773,0,1.45
+HVA18,Central Ostrobothnia wellbeing services county,1999,0,68345,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2000,2,68052,0,2.94
+HVA18,Central Ostrobothnia wellbeing services county,2001,1,67671,0,1.48
+HVA18,Central Ostrobothnia wellbeing services county,2002,4,67497,0,5.93
+HVA18,Central Ostrobothnia wellbeing services county,2003,1,67441,0,1.48
+HVA18,Central Ostrobothnia wellbeing services county,2004,1,67369,0,1.48
+HVA18,Central Ostrobothnia wellbeing services county,2005,0,67612,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2006,0,67632,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2007,3,67898,0,4.42
+HVA18,Central Ostrobothnia wellbeing services county,2008,0,67991,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2009,1,68131,0,1.47
+HVA18,Central Ostrobothnia wellbeing services county,2010,2,68321,0,2.93
+HVA18,Central Ostrobothnia wellbeing services county,2011,0,68484,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2012,1,68610,0,1.46
+HVA18,Central Ostrobothnia wellbeing services county,2013,0,68677,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2014,0,68832,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2015,0,69032,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2016,0,69027,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2017,0,68780,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2018,0,68437,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2019,1,68158,0,1.47
+HVA18,Central Ostrobothnia wellbeing services county,2020,0,67988,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2021,2,67915,0,2.94
+HVA18,Central Ostrobothnia wellbeing services county,2022,1,67805,0,1.47
+HVA18,Central Ostrobothnia wellbeing services county,2023,1,67736,0,1.48
+HVA18,Central Ostrobothnia wellbeing services county,2024,0,67723,0,0.0
+HVA18,Central Ostrobothnia wellbeing services county,2025,0,67498,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,1995,0,364443,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,1996,0,366218,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,1997,0,367361,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,1998,0,368302,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,1999,0,369827,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2000,1,372639,0,0.27
+HVA19,North Ostrobothnia wellbeing services county,2001,0,375182,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2002,0,377045,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2003,0,378903,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2004,0,381792,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2005,0,384808,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2006,0,387320,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2007,0,390038,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2008,1,392652,0,0.25
+HVA19,North Ostrobothnia wellbeing services county,2009,2,395510,0,0.51
+HVA19,North Ostrobothnia wellbeing services county,2010,1,398335,0,0.25
+HVA19,North Ostrobothnia wellbeing services county,2011,1,401201,0,0.25
+HVA19,North Ostrobothnia wellbeing services county,2012,1,403920,0,0.25
+HVA19,North Ostrobothnia wellbeing services county,2013,4,406480,0,0.98
+HVA19,North Ostrobothnia wellbeing services county,2014,1,408536,0,0.24
+HVA19,North Ostrobothnia wellbeing services county,2015,0,410054,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2016,2,411150,0,0.49
+HVA19,North Ostrobothnia wellbeing services county,2017,5,411856,0,1.21
+HVA19,North Ostrobothnia wellbeing services county,2018,0,412161,0,0.0
+HVA19,North Ostrobothnia wellbeing services county,2019,3,412830,0,0.73
+HVA19,North Ostrobothnia wellbeing services county,2020,3,413830,0,0.72
+HVA19,North Ostrobothnia wellbeing services county,2021,1,415603,0,0.24
+HVA19,North Ostrobothnia wellbeing services county,2022,4,416543,0,0.96
+HVA19,North Ostrobothnia wellbeing services county,2023,15,418205,0,3.59
+HVA19,North Ostrobothnia wellbeing services county,2024,20,418331,0,4.78
+HVA19,North Ostrobothnia wellbeing services county,2025,15,417939,0,3.59
+HVA20,Kainuu wellbeing services county,1995,0,90781,0,0.0
+HVA20,Kainuu wellbeing services county,1996,0,90035,0,0.0
+HVA20,Kainuu wellbeing services county,1997,0,88896,0,0.0
+HVA20,Kainuu wellbeing services county,1998,0,87843,0,0.0
+HVA20,Kainuu wellbeing services county,1999,0,86943,0,0.0
+HVA20,Kainuu wellbeing services county,2000,0,85736,0,0.0
+HVA20,Kainuu wellbeing services county,2001,0,84497,0,0.0
+HVA20,Kainuu wellbeing services county,2002,0,83477,0,0.0
+HVA20,Kainuu wellbeing services county,2003,0,82744,0,0.0
+HVA20,Kainuu wellbeing services county,2004,0,82214,0,0.0
+HVA20,Kainuu wellbeing services county,2005,0,81585,0,0.0
+HVA20,Kainuu wellbeing services county,2006,0,80738,0,0.0
+HVA20,Kainuu wellbeing services county,2007,0,80218,0,0.0
+HVA20,Kainuu wellbeing services county,2008,0,79690,0,0.0
+HVA20,Kainuu wellbeing services county,2009,0,79234,0,0.0
+HVA20,Kainuu wellbeing services county,2010,0,78703,0,0.0
+HVA20,Kainuu wellbeing services county,2011,0,77984,0,0.0
+HVA20,Kainuu wellbeing services county,2012,0,77435,0,0.0
+HVA20,Kainuu wellbeing services county,2013,0,76782,0,0.0
+HVA20,Kainuu wellbeing services county,2014,0,76119,0,0.0
+HVA20,Kainuu wellbeing services county,2015,0,75324,0,0.0
+HVA20,Kainuu wellbeing services county,2016,0,74803,0,0.0
+HVA20,Kainuu wellbeing services county,2017,1,73959,0,1.35
+HVA20,Kainuu wellbeing services county,2018,0,73061,0,0.0
+HVA20,Kainuu wellbeing services county,2019,0,72306,0,0.0
+HVA20,Kainuu wellbeing services county,2020,0,71664,0,0.0
+HVA20,Kainuu wellbeing services county,2021,0,71255,0,0.0
+HVA20,Kainuu wellbeing services county,2022,0,70521,0,0.0
+HVA20,Kainuu wellbeing services county,2023,1,70164,0,1.43
+HVA20,Kainuu wellbeing services county,2024,2,69639,0,2.87
+HVA20,Kainuu wellbeing services county,2025,0,69193,0,0.0
+HVA21,Lapland wellbeing services county,1995,0,201411,0,0.0
+HVA21,Lapland wellbeing services county,1996,0,200579,0,0.0
+HVA21,Lapland wellbeing services county,1997,0,199051,0,0.0
+HVA21,Lapland wellbeing services county,1998,0,196647,0,0.0
+HVA21,Lapland wellbeing services county,1999,0,194352,0,0.0
+HVA21,Lapland wellbeing services county,2000,1,191768,0,0.52
+HVA21,Lapland wellbeing services county,2001,0,189288,0,0.0
+HVA21,Lapland wellbeing services county,2002,0,187777,0,0.0
+HVA21,Lapland wellbeing services county,2003,0,186917,0,0.0
+HVA21,Lapland wellbeing services county,2004,0,186443,0,0.0
+HVA21,Lapland wellbeing services county,2005,0,185800,0,0.0
+HVA21,Lapland wellbeing services county,2006,0,184935,0,0.0
+HVA21,Lapland wellbeing services county,2007,0,184390,0,0.0
+HVA21,Lapland wellbeing services county,2008,1,183963,0,0.54
+HVA21,Lapland wellbeing services county,2009,2,183748,0,1.09
+HVA21,Lapland wellbeing services county,2010,1,183488,0,0.54
+HVA21,Lapland wellbeing services county,2011,1,183330,0,0.55
+HVA21,Lapland wellbeing services county,2012,6,182844,0,3.28
+HVA21,Lapland wellbeing services county,2013,2,182514,0,1.1
+HVA21,Lapland wellbeing services county,2014,3,181748,0,1.65
+HVA21,Lapland wellbeing services county,2015,3,180858,0,1.66
+HVA21,Lapland wellbeing services county,2016,3,180207,0,1.66
+HVA21,Lapland wellbeing services county,2017,8,179223,0,4.46
+HVA21,Lapland wellbeing services county,2018,0,178522,0,0.0
+HVA21,Lapland wellbeing services county,2019,1,177161,0,0.56
+HVA21,Lapland wellbeing services county,2020,2,176665,0,1.13
+HVA21,Lapland wellbeing services county,2021,2,176494,0,1.13
+HVA21,Lapland wellbeing services county,2022,3,175795,0,1.71
+HVA21,Lapland wellbeing services county,2023,7,176150,0,3.97
+HVA21,Lapland wellbeing services county,2024,7,176151,0,3.97
+HVA21,Lapland wellbeing services county,2025,6,176215,0,3.4
+HVA90,City of Helsinki,1995,0,525031,0,0.0
+HVA90,City of Helsinki,1996,1,532053,0,0.19
+HVA90,City of Helsinki,1997,3,539363,0,0.56
+HVA90,City of Helsinki,1998,1,546317,0,0.18
+HVA90,City of Helsinki,1999,2,551123,0,0.36
+HVA90,City of Helsinki,2000,1,555474,0,0.18
+HVA90,City of Helsinki,2001,1,559718,0,0.18
+HVA90,City of Helsinki,2002,0,559716,0,0.0
+HVA90,City of Helsinki,2003,1,559330,0,0.18
+HVA90,City of Helsinki,2004,2,559046,0,0.36
+HVA90,City of Helsinki,2005,1,560905,0,0.18
+HVA90,City of Helsinki,2006,2,564521,0,0.35
+HVA90,City of Helsinki,2007,2,568531,0,0.35
+HVA90,City of Helsinki,2008,3,576632,0,0.52
+HVA90,City of Helsinki,2009,1,583350,0,0.17
+HVA90,City of Helsinki,2010,4,588549,0,0.68
+HVA90,City of Helsinki,2011,5,595384,0,0.84
+HVA90,City of Helsinki,2012,2,603968,0,0.33
+HVA90,City of Helsinki,2013,6,612664,0,0.98
+HVA90,City of Helsinki,2014,6,620715,0,0.97
+HVA90,City of Helsinki,2015,7,628208,0,1.11
+HVA90,City of Helsinki,2016,9,635181,0,1.42
+HVA90,City of Helsinki,2017,11,643272,0,1.71
+HVA90,City of Helsinki,2018,12,648042,0,1.85
+HVA90,City of Helsinki,2019,7,653835,0,1.07
+HVA90,City of Helsinki,2020,21,656920,0,3.2
+HVA90,City of Helsinki,2021,17,658457,0,2.58
+HVA90,City of Helsinki,2022,13,664028,0,1.96
+HVA90,City of Helsinki,2023,23,674500,0,3.41
+HVA90,City of Helsinki,2024,29,684018,0,4.24
+HVA90,City of Helsinki,2025,51,694392,0,7.34
+HVA91,Åland,1995,2,25202,0,7.94
+HVA91,Åland,1996,5,25257,0,19.8
+HVA91,Åland,1997,11,25392,0,43.32
+HVA91,Åland,1998,9,25625,0,35.12
+HVA91,Åland,1999,6,25706,0,23.34
+HVA91,Åland,2000,23,25776,0,89.23
+HVA91,Åland,2001,24,26008,0,92.28
+HVA91,Åland,2002,26,26257,0,99.02
+HVA91,Åland,2003,7,26347,0,26.57
+HVA91,Åland,2004,19,26530,0,71.62
+HVA91,Åland,2005,8,26766,0,29.89
+HVA91,Åland,2006,4,26923,0,14.86
+HVA91,Åland,2007,6,27153,0,22.1
+HVA91,Åland,2008,9,27456,0,32.78
+HVA91,Åland,2009,3,27734,0,10.82
+HVA91,Åland,2010,11,28007,0,39.28
+HVA91,Åland,2011,9,28354,0,31.74
+HVA91,Åland,2012,6,28501,0,21.05
+HVA91,Åland,2013,7,28666,0,24.42
+HVA91,Åland,2014,3,28916,0,10.37
+HVA91,Åland,2015,9,28983,0,31.05
+HVA91,Åland,2016,4,29214,0,13.69
+HVA91,Åland,2017,10,29489,0,33.91
+HVA91,Åland,2018,9,29789,0,30.21
+HVA91,Åland,2019,8,29884,0,26.77
+HVA91,Åland,2020,12,30129,0,39.83
+HVA91,Åland,2021,21,30344,0,69.21
+HVA91,Åland,2022,11,30359,0,36.23
+HVA91,Åland,2023,7,30541,0,22.92
+HVA91,Åland,2024,6,30654,0,19.57
+HVA91,Åland,2025,16,30836,0,51.89
+,North Ostrobothnia wellbeing services county,2026,44,417939,1,10.53
+,Satakunta wellbeing services county,2026,4,210112,1,1.9
+,South Ostrobothnia wellbeing services county,2026,0,189474,1,0.0
+,East Uusimaa wellbeing services county,2026,11,99584,1,11.05
+,Lapland wellbeing services county,2026,8,176215,1,4.54
+,Central Finland wellbeing services county,2026,9,273731,1,3.29
+,North Karelia wellbeing services county,2026,24,161418,1,14.87
+,Central Uusimaa wellbeing services county,2026,11,207551,1,5.3
+,Pirkanmaa wellbeing services county,2026,11,548910,1,2.0
+,Åland,2026,12,30836,1,38.92
+,West Uusimaa wellbeing services county,2026,97,506379,1,19.16
+,South Savo wellbeing services county,2026,4,128144,1,3.12
+,Päijät-Häme wellbeing services county,2026,6,204522,1,2.93
+,North Savo wellbeing services county,2026,58,248512,1,23.34
+,Kanta-Häme wellbeing services county,2026,5,168957,1,2.96
+,Southwest Finland wellbeing services county,2026,58,497800,1,11.65
+,Kainuu wellbeing services county,2026,1,69193,1,1.45
+,Kymenlaakso wellbeing services county,2026,8,156198,1,5.12
+,Central Ostrobothnia wellbeing services county,2026,0,67498,1,0.0
+,South Karelia wellbeing services county,2026,19,124238,1,15.29
+,Ostrobothnia wellbeing services county,2026,3,179555,1,1.67
+,Vantaa and Kerava wellbeing services county,2026,14,291723,1,4.8
+,City of Helsinki,2026,51,694392,1,7.34
