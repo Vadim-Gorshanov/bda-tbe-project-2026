@@ -93,6 +93,51 @@ ax_per100k.tick_params(axis="x", labelrotation=90)
 plt.show()
 
 # %%
+import json
+from urllib.request import urlopen
+from matplotlib.collections import PolyCollection
+
+# Wellbeing services county boundaries, Statistics Finland, 1:4 500 000, 2026 division
+BOUNDARIES_URL = (
+    "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=2.0.0"
+    "&request=GetFeature&typeName=tilastointialueet:hyvinvointialue4500k_2026"
+    "&outputFormat=json&srsName=EPSG:3067"
+)
+BOUNDARIES_PATH = DATA_PATH.parent / "hyvinvointialue4500k_2026.geojson"
+
+if not BOUNDARIES_PATH.exists():
+    with urlopen(BOUNDARIES_URL) as response:
+        BOUNDARIES_PATH.write_bytes(response.read())
+boundaries = json.loads(BOUNDARIES_PATH.read_text())
+
+# The map's codes are "01"…"21", "90", "91"; ours are the same with "HVA" in front
+area_of_code = tbe.drop_duplicates("area_code").set_index("area_code")["area_short"]
+
+polygons, values = [], []
+for feature in boundaries["features"]:
+    area = area_of_code["HVA" + feature["properties"]["hyvinvointialue"]]
+    geometry = feature["geometry"]
+    parts = ([geometry["coordinates"]] if geometry["type"] == "Polygon"
+             else geometry["coordinates"])
+    for part in parts:  # islands are separate parts; none of these shapes has holes
+        polygons.append(np.asarray(part[0]))
+        values.append(per_county.loc[area, "incidence_per_100k"])
+
+fig, ax = plt.subplots(figsize=(6, 9))
+shapes = PolyCollection(polygons, array=np.array(values), cmap="viridis",
+                        norm=LogNorm(), edgecolor="white", linewidth=0.5)
+ax.add_collection(shapes)
+ax.autoscale_view()
+ax.set_aspect("equal")
+ax.set_axis_off()
+ax.set_title("Reported TBE cases per 100 000 per year, 1995–2025")
+colorbar = fig.colorbar(shapes, ax=ax, shrink=0.6, label="Cases per 100 000 per year (log scale)")
+colorbar.set_ticks([0.1, 0.2, 0.5, 1, 2, 5, 10, 20],
+                   labels=["0.1", "0.2", "0.5", "1", "2", "5", "10", "20"])
+colorbar.minorticks_off()
+plt.show()
+
+# %%
 incidence = tbe.pivot(index="area_short", columns="year", values="incidence_per_100k")
 incidence = incidence.loc[incidence.mean(axis=1).sort_values(ascending=False).index]
 years = incidence.columns.to_numpy()
