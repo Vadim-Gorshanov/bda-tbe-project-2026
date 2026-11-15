@@ -1,0 +1,16 @@
+# Jupytext pairing for this repo.
+#
+# The .py (percent) file is the tracked source of truth; .ipynb is gitignored
+# (see .gitignore) and exists only as the local working copy with outputs.
+#
+# notebook_metadata_filter:
+#   -kernelspec  keeps the per-machine / per-env kernel name ("smp", "Python 3",
+#                "Python 3 (ipykernel)") out of the tracked .py. Without this,
+#                every OS switch produces a spurious one-line diff. Each local
+#                .ipynb keeps its own kernelspec untouched; a freshly generated
+#                .ipynb has no kernel preset, so pick one once in your editor.
+#   -jupytext.text_representation.jupytext_version
+#                keeps the jupytext version out of the .py, so different
+#                jupytext builds on different machines don't churn the header.
+formats = "ipynb,py:percent"
+notebook_metadata_filter = "-kernelspec,-jupytext.text_representation.jupytext_version"

@@ -1,0 +1,14 @@
+name: bda-course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - bambi
+  - pymc
+  - arviz
+  - jupyterlab
+  - ipykernel
+  - jupytext
+  - numpy
+  - pandas
+  - matplotlib

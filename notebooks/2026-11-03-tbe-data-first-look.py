@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.patches import Patch
 
-DATA_PATH = Path("../../../data/2026-autumn-bda-course-project/tbe_finland.csv")
+DATA_PATH = Path("../data/tbe_finland.csv")
 
 # %%
 tbe = pd.read_csv(DATA_PATH)
