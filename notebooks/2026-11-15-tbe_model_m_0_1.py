@@ -324,3 +324,24 @@ print(f"Average growth is {(np.exp(beta_025_)-1)*100:.1f}--{(np.exp(beta_975_)-1
 # We used two methods:
 # - `arviz.psense` doing minor power changes to the priors: result shown above indicates that the model depends on the data, not on the prior (prior sensitivity is far belo 0.05, likelihood sensitivity is above 0.05).
 # - Manually refitting with different priors: the predicted incidence rate and growth factors barely change, highlighting the same result.
+
+# %% [markdown]
+# # Checking the model's prediction for 2026
+
+# %%
+tbe_with_2026 = model_setup.load_data(include_2026=True)
+tbe_2026 = tbe_with_2026[tbe_with_2026["year"] == 2026]
+
+pred_2026 = model.predict(idata, kind="response", data=tbe_2026, inplace=False)
+draws_2026 = pred_2026["posterior_predictive"]["cases"].values.reshape(-1, len(tbe_2026))
+
+# %%
+print(tbe_2026["cases"].sum())
+
+# %%
+national_draws_2026 = draws_2026.sum(axis=1)
+national_2026_025, national_2026_median, national_2026_975 = \
+    np.quantile(national_draws_2026, [0.025, 0.50, 0.975])
+print(f"Nation-wide expected cases in 2026 is {national_2026_025:.0f}--{national_2026_975:.0f}"
+      f" (median {national_2026_median:.0f}). In reality, so far it is {tbe_2026['cases'].sum()}, "
+      "indicating this year is unusual.")
