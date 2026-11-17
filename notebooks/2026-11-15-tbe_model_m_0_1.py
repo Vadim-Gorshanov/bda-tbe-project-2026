@@ -222,3 +222,33 @@ _ = ax.set_xticks(x, q.columns, rotation=90)
 #   - For counties with low counts (most of them), the model is predicting more cases than observed
 #   - For counties that have many cases (Åland, West Uusimaa, Southwest Finland, South Karelia) have substantially more cases than the model predicts
 #   - This is an expected behavior of a pooled model: the only difference captured by the model between the regions is the population (hence Helsinki which has largest population has higher -- and correct -- prediction)
+
+# %% [markdown]
+# # Diagnostics: LOO
+
+# %%
+model.compute_log_likelihood(idata)
+loo_m01 = arviz.loo(idata, pointwise=True)
+print(loo_m01)
+
+# %% [markdown]
+# From the LOO diagnostics, we see that:
+# - $\mathrm{ELPD}_{\mathrm{LOO}} = -2482.2 \pm 258.5$
+# - According to Pareto-k diagnostic, no values are bad (i.e., all below 0.7) - this means that Pareto Smoothed Importance Sampling estimate of $\mathrm{ELPD}_{\mathrm{LOO}}$ is reliable for each row.
+# - p_loo is 20.8; meanwhile, the model in fact has only 2 parameters. Together with posterior predictive checks, done above, this indicates that the model is misspecified: some observations are far from what the model can produce, and leaving them out changes the fit more than it should.
+
+# %% [markdown]
+# Looking at what rows have the lowest ELPD_LOO:
+
+# %%
+tbe["ELPD_LOO"] = loo_m01.elpd_i
+print(tbe.sort_values(["ELPD_LOO"], ascending=True)
+        [["area_short", "year", "incidence_per_100k", "ELPD_LOO"]].head(20))
+
+# %%
+tbe.groupby("area_short")["ELPD_LOO"].sum().sort_values()
+
+# %% [markdown]
+# Observation: Åland dominates the values with lowest ELPD_LOO. This is expected; already from the preliminary data analysis it was known that the incidence rate in Åland is significantly higher than elsewhere in the country. West Uusimaa, which also makes it to the worst 20 rows, is also expected: it is county with 2nd highest overall incidence rate.
+#
+# These counties can be expected here also from looking at the observed-vs-modelled data above.
