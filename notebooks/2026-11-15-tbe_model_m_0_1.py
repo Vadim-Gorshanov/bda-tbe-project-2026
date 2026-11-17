@@ -17,6 +17,9 @@ import model_setup
 tbe = model_setup.load_data()
 
 # %%
+tbe.area_short.unique()
+
+# %%
 tbe.describe()
 
 # %% [markdown]
@@ -101,6 +104,9 @@ national_prior = (pd.DataFrame(prior_cases_draws.values[0].T, index=tbe["year"].
 # %%
 national_prior.describe()
 
+# %% [markdown]
+# ## Prior predictive check
+
 # %%
 n_to_draw = 50
 
@@ -121,6 +127,9 @@ ax.set_yscale("log")
 ax.set_xlabel("Year")
 ax.set_ylabel("Cases for the whole country")
 
+# %% [markdown]
+# ## Model fitting
+
 # %%
 import arviz
 
@@ -129,10 +138,87 @@ print(arviz.summary(idata))
 
 int(idata["sample_stats"]["diverging"].sum())
 
-# %% [markdown]
-#
-
 # %%
 beta_draws = idata["posterior"]["year_since_reference"].values.ravel()
-beta_quantiles = beta_draws.quantile([0.025, 0.5, 0.975])
-print(beta_quantiles)
+beta_025, beta_median, beta_975 = np.quantile(beta_draws, [0.025, 0.5, 0.975])
+
+alpha_draws = idata["posterior"]["Intercept"].values.ravel()
+alpha_025, alpha_median, alpha_975 = np.quantile(alpha_draws, [0.025, 0.5, 0.975])
+
+print(f"Incidence rate during reference year (2010) is {np.exp(alpha_025)*1e5:.3f}--{np.exp(alpha_975)*1e5:.3f} per 100,000 persons; median is {np.exp(alpha_median)*1e5:.3f} per 100,000.")
+print(f"Average growth is {(np.exp(beta_025)-1)*100:.1f}--{(np.exp(beta_975)-1)*100:.1f} % per year; median is {(np.exp(beta_median)-1)*100:.1f} % per year.")
+
+# %% [markdown]
+# ## Posterior predictive check
+
+# %%
+posterior_draws = model.predict(idata, kind="response")
+post_cases = idata["posterior_predictive"]["cases"]
+
+national_posterior = post_cases.values.reshape(-1, len(tbe))
+
+arviz.plot_ppc_rootogram(idata)
+
+# %% [markdown]
+# From the data, we see that:
+# - The prediction is too low for `0` cases
+# - The prediction is too high for low cases which are low but not zero (below approximately 20)
+# - The prediction is too low for cases within interval 20-30.
+# - At ~50 cases: model predicts nothing, yet there are souch counties.
+#
+# Therefore, the model predicts fewer zeros and fewer high counts than the real data.
+
+# %%
+national_posterior = (pd.DataFrame(post_cases.values[0].T, index=tbe["year"].values)
+                     .groupby(level=0).sum())
+
+# %%
+n_to_draw = 50
+
+_, ax = plt.subplots()
+
+quantiles = national_posterior.quantile([0.025, 0.5, 0.975], axis=1)
+
+observed_by_year = tbe.groupby("year")["cases"].sum()
+
+ax.fill_between(national_posterior.index,
+                [quantiles[y][0.025] for y in national_posterior.index],
+                [quantiles[y][0.975] for y in national_posterior.index],
+                color='blue', alpha=0.2)
+for i in range(n_to_draw):
+    ax.plot(national_posterior.index, national_posterior[i],
+            color="blue", alpha=0.1)
+ax.plot(national_posterior.index, [quantiles[y][0.5] for y in national_posterior.index],
+        color="blue")
+ax.plot(national_posterior.index, observed_by_year, color='black')
+ax.set_yscale("log")
+ax.set_xlabel("Year")
+ax.grid()
+ax.set_ylabel("Cases for the whole country")
+
+# %%
+national_posterior.index
+
+# %%
+national_posterior_by_county = (pd.DataFrame(post_cases.values.reshape(-1, len(tbe)).T, index=tbe["area_short"].values)
+                                .groupby(level=0).sum())
+observed_by_county = tbe.groupby("area_short")["cases"].sum()
+
+quantiles_by_county = national_posterior_by_county.quantile([0.025, 0.5, 0.975], axis=1)
+q = quantiles_by_county
+x = np.arange(len(q.columns))
+
+_, ax = plt.subplots()
+ax.errorbar(x, q.loc[0.5], yerr=[q.loc[0.5] - q.loc[0.025], q.loc[0.975] - q.loc[0.5]],
+            fmt='o', color='blue', label='Model, 95% interval')
+ax.plot(x, observed_by_county[q.columns], 'k.', label='Observed')
+ax.legend()
+_ = ax.set_xticks(x, q.columns, rotation=90)
+
+# %% [markdown]
+# # Observations:
+# - Model manages to explain reasonably well the national trend growth of cases. However, there are too many observations that are outside the 95% interval, which implies that the model is too confident in its result. This may be a limitation of the underlying Poisson model, which does not expect much noise in the data and thus fails to explain it. This prompts further tests also with a Negative Binomial distribution, that can capture noisy data better by parameterizing the noise.
+# - When looking at the per-county level, we see that a single national incidence rate is not capturing differences between the counties:
+#   - For counties with low counts (most of them), the model is predicting more cases than observed
+#   - For counties that have many cases (Åland, West Uusimaa, Southwest Finland, South Karelia) have substantially more cases than the model predicts
+#   - This is an expected behavior of a pooled model: the only difference captured by the model between the regions is the population (hence Helsinki which has largest population has higher -- and correct -- prediction)
