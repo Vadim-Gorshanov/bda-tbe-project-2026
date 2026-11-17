@@ -252,3 +252,75 @@ tbe.groupby("area_short")["ELPD_LOO"].sum().sort_values()
 # Observation: Åland dominates the values with lowest ELPD_LOO. This is expected; already from the preliminary data analysis it was known that the incidence rate in Åland is significantly higher than elsewhere in the country. West Uusimaa, which also makes it to the worst 20 rows, is also expected: it is county with 2nd highest overall incidence rate.
 #
 # These counties can be expected here also from looking at the observed-vs-modelled data above.
+
+# %% [markdown]
+# # Prior sensitivity
+
+# %% [markdown]
+# ## Using Arviz psense
+
+# %%
+import pymc
+
+with model.backend.model:
+    pymc.compute_log_prior(idata)
+
+arviz.psense_summary(idata, var_names=["Intercept", "year_since_reference"])
+
+# %% [markdown]
+# ## Manually refitting with other priors
+
+# %% [markdown]
+# To see how the result depends on the preior, we select another prior which is also reasonable: now centering intercept at 0.5 cases per 100,000 (i.e., decreasing our believe about incidence by a factor of 2), and growth factor at 0 % (i.e., making an assumption of no growth as our base assumption).
+
+# %%
+alpha_prior_ = bmb.Prior("Normal", mu=np.log(0.5e-5), sigma=1.5)
+beta_prior_ = bmb.Prior("Normal", mu=np.log(1.00), sigma=0.07)
+
+# %%
+model_ = bmb.Model("cases ~ year_since_reference + offset(log(population))", tbe, family="poisson",
+                   priors={"Intercept": alpha_prior_, "year_since_reference": beta_prior_})
+
+print(model_)
+
+model_.build()
+
+# %%
+idata_ = model_.fit(draws=1000, tune=1000, chains=4, random_seed=42)
+print(arviz.summary(idata_))
+
+int(idata_["sample_stats"]["diverging"].sum())
+
+# %% [markdown]
+# Original priors:
+
+# %%
+beta_draws = idata["posterior"]["year_since_reference"].values.ravel()
+beta_025, beta_median, beta_975 = np.quantile(beta_draws, [0.025, 0.5, 0.975])
+
+alpha_draws = idata["posterior"]["Intercept"].values.ravel()
+alpha_025, alpha_median, alpha_975 = np.quantile(alpha_draws, [0.025, 0.5, 0.975])
+
+print(f"Incidence rate during reference year (2010) is {np.exp(alpha_025)*1e5:.3f}--{np.exp(alpha_975)*1e5:.3f} per 100,000 persons; median is {np.exp(alpha_median)*1e5:.3f} per 100,000.")
+print(f"Average growth is {(np.exp(beta_025)-1)*100:.1f}--{(np.exp(beta_975)-1)*100:.1f} % per year; median is {(np.exp(beta_median)-1)*100:.1f} % per year.")
+
+# %% [markdown]
+# New priors:
+
+# %%
+beta_draws_ = idata_["posterior"]["year_since_reference"].values.ravel()
+beta_025_, beta_median_, beta_975_ = np.quantile(beta_draws_, [0.025, 0.5, 0.975])
+
+alpha_draws_ = idata_["posterior"]["Intercept"].values.ravel()
+alpha_025_, alpha_median_, alpha_975_ = np.quantile(alpha_draws_, [0.025, 0.5, 0.975])
+
+print(f"Incidence rate during reference year (2010) is {np.exp(alpha_025_)*1e5:.3f}--{np.exp(alpha_975_)*1e5:.3f} per 100,000 persons; median is {np.exp(alpha_median_)*1e5:.3f} per 100,000.")
+print(f"Average growth is {(np.exp(beta_025_)-1)*100:.1f}--{(np.exp(beta_975_)-1)*100:.1f} % per year; median is {(np.exp(beta_median_)-1)*100:.1f} % per year.")
+
+# %% [markdown]
+# ## Observations
+
+# %% [markdown]
+# We used two methods:
+# - `arviz.psense` doing minor power changes to the priors: result shown above indicates that the model depends on the data, not on the prior (prior sensitivity is far belo 0.05, likelihood sensitivity is above 0.05).
+# - Manually refitting with different priors: the predicted incidence rate and growth factors barely change, highlighting the same result.
