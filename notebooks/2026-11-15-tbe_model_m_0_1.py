@@ -17,9 +17,6 @@ import model_setup
 tbe = model_setup.load_data()
 
 # %%
-tbe.area_short.unique()
-
-# %%
 tbe.describe()
 
 # %% [markdown]
@@ -50,7 +47,7 @@ tbe.describe()
 #
 # The cases follow a Poisson distribution with some expected count. Then, the rest values are:
 # - $(Y-2010)\log{g}$ -- slope; $\log{g} = \beta$
-# - $\log{r_{2010}}$ -- intercept (unknown); $\alpha$
+# - $\log{r_{2010}}$ -- intercept (u nknown); $\alpha$
 # - $log{P_Y^Z}$ -- offset (known number)
 #
 # Rewriting equation above using this notation:
@@ -195,9 +192,6 @@ ax.set_yscale("log")
 ax.set_xlabel("Year")
 ax.grid()
 ax.set_ylabel("Cases for the whole country")
-
-# %%
-national_posterior.index
 
 # %%
 national_posterior_by_county = (pd.DataFrame(post_cases.values.reshape(-1, len(tbe)).T, index=tbe["area_short"].values)
