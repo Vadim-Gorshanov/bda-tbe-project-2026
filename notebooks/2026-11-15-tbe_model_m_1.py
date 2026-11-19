@@ -150,3 +150,89 @@ county_m1 = pd.DataFrame({
     "growth_upper": county_growth.sel(quantile=0.975).values,
 }, index=county_alpha["area_short__factor_dim"].values)
 county_m1.sort_values("growth_median", ascending=False).round(2)
+# %% [markdown]
+# ## Posterior predictive check
+# %%
+model_m1.predict(idata_m1, kind="response", data=tbe, inplace=True)
+post_cases_m1 = idata_m1["posterior_predictive"]["cases"]
+posterior_samples_m1 = post_cases_m1.values.reshape(-1, len(tbe))
+
+arviz.plot_ppc_rootogram(idata_m1)
+plt.gcf().savefig("../data/m1_ppc_rootogram.png", dpi=180, bbox_inches="tight")
+# %%
+observed_cases = tbe["cases"].to_numpy()
+observed_zero_count = int((observed_cases == 0).sum())
+replicated_zero_count_m1 = (posterior_samples_m1 == 0).sum(axis=1)
+zero_interval_m1 = np.quantile(replicated_zero_count_m1, [0.025, 0.5, 0.975])
+print(f"Observed zero region-years: {observed_zero_count} / {len(tbe)}")
+print(f"Replicated zero region-years (95% interval; median): {zero_interval_m1[0]:.0f}--{zero_interval_m1[2]:.0f}; {zero_interval_m1[1]:.0f}")
+
+count_bins = [0, 1, 2, 3, 5, 10, 20, np.inf]
+count_labels = ["0", "1", "2", "3-4", "5-9", "10-19", "20+"]
+observed_frequency = np.histogram(observed_cases, bins=count_bins)[0]
+replicated_frequency_m1 = np.stack([np.histogram(rep, bins=count_bins)[0] for rep in posterior_samples_m1])
+frequency_interval_m1 = np.quantile(replicated_frequency_m1, [0.025, 0.5, 0.975], axis=0)
+count_frequency_m1 = pd.DataFrame({
+    "observed": observed_frequency,
+    "replicated_lower": frequency_interval_m1[0],
+    "replicated_median": frequency_interval_m1[1],
+    "replicated_upper": frequency_interval_m1[2],
+}, index=count_labels)
+count_frequency_m1
+# %%
+national_posterior_m1 = pd.DataFrame(posterior_samples_m1.T, index=tbe["year"].values).groupby(level=0).sum()
+observed_by_year = tbe.groupby("year")["cases"].sum()
+quantiles = national_posterior_m1.quantile([0.025, 0.5, 0.975], axis=1)
+annual_m1 = pd.DataFrame({"observed": observed_by_year, "lower": quantiles.loc[0.025],
+                          "median": quantiles.loc[0.5], "upper": quantiles.loc[0.975]})
+annual_m1["covered"] = annual_m1["observed"].between(annual_m1["lower"], annual_m1["upper"])
+print(f"Years covered by 95% predictive interval: {annual_m1['covered'].sum()} / {len(annual_m1)}")
+
+_, ax = plt.subplots()
+ax.fill_between(national_posterior_m1.index, quantiles.loc[0.025], quantiles.loc[0.975], color="blue", alpha=0.2)
+ax.plot(national_posterior_m1.index, quantiles.loc[0.5], color="blue", label="Posterior median")
+ax.plot(observed_by_year.index, observed_by_year.values, color="black", label="Observed")
+ax.set_yscale("log")
+ax.set_xlabel("Year")
+ax.set_ylabel("Cases for the whole country")
+ax.grid()
+ax.legend()
+plt.gcf().savefig("../data/m1_ppc_annual_totals.png", dpi=180, bbox_inches="tight")
+annual_m1
+# %%
+posterior_by_county_m1 = pd.DataFrame(posterior_samples_m1.T, index=tbe["area_short"].values).groupby(level=0).sum()
+observed_by_county = tbe.groupby("area_short")["cases"].sum()
+county_quantiles_m1 = posterior_by_county_m1.quantile([0.025, 0.5, 0.975], axis=1)
+regional_m1 = pd.DataFrame({"observed": observed_by_county, "lower": county_quantiles_m1.loc[0.025],
+                            "median": county_quantiles_m1.loc[0.5], "upper": county_quantiles_m1.loc[0.975]})
+regional_m1["covered"] = regional_m1["observed"].between(regional_m1["lower"], regional_m1["upper"])
+print(f"Regions covered by 95% predictive interval: {regional_m1['covered'].sum()} / {len(regional_m1)}")
+
+replicated_max_m1 = posterior_samples_m1.max(axis=1)
+max_interval_m1 = np.quantile(replicated_max_m1, [0.025, 0.5, 0.975])
+print(f"Observed maximum region-year count: {int(observed_cases.max())}; replicated 95%: {max_interval_m1[0]:.0f}--{max_interval_m1[2]:.0f} (median {max_interval_m1[1]:.0f})")
+
+x = np.arange(len(county_quantiles_m1.columns))
+_, ax = plt.subplots(figsize=(10, 5))
+ax.errorbar(x, county_quantiles_m1.loc[0.5],
+            yerr=[county_quantiles_m1.loc[0.5] - county_quantiles_m1.loc[0.025],
+                  county_quantiles_m1.loc[0.975] - county_quantiles_m1.loc[0.5]],
+            fmt="o", color="blue", label="Model, 95% interval")
+ax.plot(x, observed_by_county[county_quantiles_m1.columns], "rx", markersize=8, zorder=3, label="Observed")
+ax.set_xticks(x, county_quantiles_m1.columns, rotation=90)
+ax.set_ylabel("Cases across observed years")
+ax.legend()
+plt.gcf().savefig("../data/m1_ppc_regional_totals.png", dpi=180, bbox_inches="tight")
+regional_m1.sort_values("observed", ascending=False)
+# %% [markdown]
+# ## LOO cross-validation
+# %%
+model_m1.compute_log_likelihood(idata_m1)
+loo_m1 = arviz.loo(idata_m1, pointwise=True)
+loo_m1
+# %%
+tbe["elpd_loo_m1"] = loo_m1.elpd_i.values
+tbe["pareto_k_m1"] = loo_m1.pareto_k.values
+tbe.sort_values("pareto_k_m1", ascending=False)[["area_short", "year", "cases", "pareto_k_m1", "elpd_loo_m1"]].head(10)
+# %%
+tbe.groupby("area_short")["elpd_loo_m1"].sum().sort_values()
