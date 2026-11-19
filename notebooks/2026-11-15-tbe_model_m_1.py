@@ -125,5 +125,28 @@ pd.Series({
     "min_ess_bulk": summary_m1["ess_bulk"].astype(float).min(),
     "min_ess_tail": summary_m1["ess_tail"].astype(float).min(),
 })
-
+# %% [markdown]
+# ## Posterior estimates
 # %%
+posterior = idata_m1["posterior"]
+alpha_draws = posterior["Intercept"].values.ravel()
+beta_draws = posterior["year_since_reference"].values.ravel()
+national_m1 = pd.DataFrame({
+    "incidence_2010_per_100k": np.exp(alpha_draws) * 1e5,
+    "growth_percent_per_year": (np.exp(beta_draws) - 1) * 100,
+}).quantile([0.025, 0.5, 0.975]).T
+national_m1
+# %%
+county_alpha = posterior["Intercept"] + posterior["1|area_short"]
+county_beta = posterior["year_since_reference"] + posterior["year_since_reference|area_short"]
+county_incidence_2010 = (np.exp(county_alpha) * 1e5).quantile([0.025, 0.5, 0.975], dim=("chain", "draw"))
+county_growth = ((np.exp(county_beta) - 1) * 100).quantile([0.025, 0.5, 0.975], dim=("chain", "draw"))
+county_m1 = pd.DataFrame({
+    "incidence_2010_median": county_incidence_2010.sel(quantile=0.5).values,
+    "incidence_2010_lower": county_incidence_2010.sel(quantile=0.025).values,
+    "incidence_2010_upper": county_incidence_2010.sel(quantile=0.975).values,
+    "growth_median": county_growth.sel(quantile=0.5).values,
+    "growth_lower": county_growth.sel(quantile=0.025).values,
+    "growth_upper": county_growth.sel(quantile=0.975).values,
+}, index=county_alpha["area_short__factor_dim"].values)
+county_m1.sort_values("growth_median", ascending=False).round(2)
