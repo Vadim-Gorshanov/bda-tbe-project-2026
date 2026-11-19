@@ -39,7 +39,7 @@ tbe = model_setup.load_data()
 #
 # County spreads:
 # - $\tau_\alpha \sim \mathrm{HalfNormal}(1)$: counties can differ a lot in their rate; a county two spreads above the national value at $\tau_\alpha = 2$ has $e^4 \approx 55$ times the national rate. Across EU countries, rates differ by a factor of about 20 (Lithuania 13.4 vs EU 0.81 per 100,000 in 2022).
-# - $\tau_\beta \sim \mathrm{HalfNormal}(0.05)$: county growth rates typically differ by about 5% per year, up to 10-15% per year in the tail.
+# - $\tau_\beta \sim \mathrm{HalfNormal}(0.07)$: county growth rates are expected to differ by a few percent per year (typically about 5-7%, up to about 15% in the tail); this is the same scale as the uncertainty in the national growth rate, and the same prior as in M2.
 #
 # A first version with $\tau_\alpha \sim \mathrm{HalfNormal}(2)$ and $\tau_\beta \sim \mathrm{HalfNormal}(0.1)$ produced impossible prior predictive counts (over a million cases in one county-year), because effects multiply on the log scale and the year term reaches $\pm 15$.
 
@@ -53,7 +53,7 @@ priors_m1 = {
     "Intercept": bmb.Prior("Normal", mu=np.log(1e-5), sigma=1.5),
     "year_since_reference": bmb.Prior("Normal", mu=np.log(1.05), sigma=0.07),
     "1|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=1)),
-    "year_since_reference|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=0.05)),
+    "year_since_reference|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=0.07)),
 }
 
 model_m1 = bmb.Model(
@@ -112,7 +112,7 @@ ax.set_ylabel("Cases for the whole country")
 # %%
 import arviz
 
-idata_m1 = model_m1.fit(draws=2000, tune=1000, chains=4, random_seed=42, target_accept=0.95)
+idata_m1 = model_m1.fit(draws=2000, tune=1000, chains=4, cores=1, random_seed=42, target_accept=0.95)
 print(arviz.summary(idata_m1, var_names=["Intercept", "year_since_reference",
                                           "1|area_short_sigma", "year_since_reference|area_short_sigma"]))
 
