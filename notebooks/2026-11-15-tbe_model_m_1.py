@@ -112,7 +112,7 @@ ax.set_ylabel("Cases for the whole country")
 # %%
 import arviz
 
-idata_m1 = model_m1.fit(draws=2000, tune=1000, chains=4, cores=1, random_seed=42, target_accept=0.95)
+idata_m1 = model_m1.fit(draws=2000, tune=1000, chains=4, cores=1, random_seed=42, target_accept=0.95, omit_offsets=False)
 print(arviz.summary(idata_m1, var_names=["Intercept", "year_since_reference",
                                           "1|area_short_sigma", "year_since_reference|area_short_sigma"]))
 
@@ -236,3 +236,102 @@ tbe["pareto_k_m1"] = loo_m1.pareto_k.values
 tbe.sort_values("pareto_k_m1", ascending=False)[["area_short", "year", "cases", "pareto_k_m1", "elpd_loo_m1"]].head(10)
 # %%
 tbe.groupby("area_short")["elpd_loo_m1"].sum().sort_values()
+# %% [markdown]
+# ## Prior sensitivity
+#
+# Power-scaling sensitivity analysis (`arviz.psense_summary`) for the top-level priors: the national intercept and trend, and the two county-level standard deviations. The standard-normal county offsets define the hierarchical population distribution and are part of the model structure, so they are not power-scaled.
+# %%
+import pymc
+
+top_level = ["Intercept", "year_since_reference", "1|area_short_sigma", "year_since_reference|area_short_sigma"]
+
+with model_m1.backend.model:
+    pymc.compute_log_prior(idata_m1)
+
+arviz.psense_summary(idata_m1, var_names=top_level, prior_var_names=top_level)
+# %% [markdown]
+# ### Refits with alternative priors
+#
+# Each alternative changes one group of priors while the rest stay at the baseline. (a) The national trend prior is centred at 0% growth and twice as wide, Normal(0, 0.14). (b) Both county-level standard deviation priors are twice as wide: HalfNormal(2) for intercepts and HalfNormal(0.14) for slopes. Sampler settings are the same as the baseline fit.
+# %%
+formula_m1 = "cases ~ year_since_reference + (1 + year_since_reference | area_short) + offset(log(population))"
+
+alternative_priors_m1 = {
+    "Trend wider, centered at 0%": {**priors_m1, "year_since_reference": bmb.Prior("Normal", mu=0.0, sigma=0.14)},
+    "Regional SDs wider": {
+        **priors_m1,
+        "1|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=2.0)),
+        "year_since_reference|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=0.14)),
+    },
+}
+
+fits_m1 = {"Baseline": idata_m1}
+for label, fit_priors in alternative_priors_m1.items():
+    sensitivity_model = bmb.Model(formula_m1, tbe, family="poisson", priors=fit_priors)
+    fits_m1[label] = sensitivity_model.fit(draws=2000, tune=1000, chains=4, cores=1, random_seed=42, target_accept=0.95)
+# %%
+def interval_summary(idata):
+    posterior = idata.posterior
+    quantities = {
+        "Incidence 2010 per 100k": np.exp(posterior["Intercept"]) * 1e5,
+        "Annual growth %": (np.exp(posterior["year_since_reference"]) - 1) * 100,
+        "Regional intercept SD": posterior["1|area_short_sigma"],
+        "Regional slope SD": posterior["year_since_reference|area_short_sigma"],
+    }
+    return {
+        name: f"{values.median().item():.3g} [{values.quantile(0.025).item():.3g}, {values.quantile(0.975).item():.3g}]"
+        for name, values in quantities.items()
+    }
+
+comparison_m1 = pd.DataFrame({label: interval_summary(fit) for label, fit in fits_m1.items()}).T
+comparison_m1
+# %%
+diagnostics_m1 = {}
+for label, fit in fits_m1.items():
+    fit_summary = arviz.summary(fit)
+    diagnostics_m1[label] = {
+        "divergences": int(fit.sample_stats["diverging"].sum()),
+        "max_r_hat": fit_summary["r_hat"].astype(float).max(),
+        "min_ess_bulk": fit_summary["ess_bulk"].astype(float).min(),
+        "min_ess_tail": fit_summary["ess_tail"].astype(float).min(),
+    }
+
+pd.DataFrame(diagnostics_m1).T
+# %% [markdown]
+# ## 2026 held-out check
+#
+# The 2026 counts were not used for fitting. We draw from the posterior predictive distribution for the 23 county-years of 2026 (year index 16, population as of 31 Dec 2025) and compare the observed counts with it, nationally and per county. The upper-tail probability $P(\tilde{y} \geq y_{\mathrm{obs}})$ measures how surprising the observed count is under M1.
+# %%
+tbe_all = model_setup.load_data(include_2026=True)
+tbe_2026 = tbe_all[tbe_all["year"] == 2026].reset_index(drop=True)
+prediction_2026_m1 = model_m1.predict(idata_m1, kind="response", data=tbe_2026, inplace=False, random_seed=42)
+samples_2026_m1 = prediction_2026_m1["posterior_predictive"]["cases"].values.reshape(-1, len(tbe_2026))
+# %%
+national_2026_m1 = samples_2026_m1.sum(axis=1)
+observed_2026 = int(tbe_2026["cases"].sum())
+national_interval_2026_m1 = np.quantile(national_2026_m1, [0.025, 0.5, 0.975])
+print(f"Observed 2026 total: {observed_2026}")
+print(f"M1 predictive 95% interval (median): {national_interval_2026_m1[0]:.0f}--{national_interval_2026_m1[2]:.0f} ({national_interval_2026_m1[1]:.0f})")
+print(f"P(predicted >= observed): {(national_2026_m1 >= observed_2026).mean():.3f}")
+# %%
+county_quantiles_2026_m1 = np.quantile(samples_2026_m1, [0.025, 0.5, 0.975], axis=0)
+county_2026_m1 = pd.DataFrame({
+    "observed": tbe_2026["cases"].to_numpy(),
+    "lower": county_quantiles_2026_m1[0],
+    "median": county_quantiles_2026_m1[1],
+    "upper": county_quantiles_2026_m1[2],
+    "p_at_least_observed": (samples_2026_m1 >= tbe_2026["cases"].to_numpy()).mean(axis=0),
+}, index=tbe_2026["area_short"])
+county_2026_m1["covered"] = county_2026_m1["observed"].between(county_2026_m1["lower"], county_2026_m1["upper"])
+print(f"Regions covered in 2026: {county_2026_m1['covered'].sum()} / {len(county_2026_m1)}")
+county_2026_m1.sort_values("observed", ascending=False).round(3)
+# %%
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(national_2026_m1, bins=60, color="lightblue", edgecolor="white")
+ax.axvline(observed_2026, color="red", linewidth=2, label=f"Observed 2026: {observed_2026}")
+ax.set_xlabel("Total cases in Finland, 2026")
+ax.set_ylabel("Posterior predictive draws")
+ax.set_title("M1: 2026 posterior predictive distribution vs observed")
+ax.legend()
+fig.savefig("../data/m1_2026_national.png", dpi=180, bbox_inches="tight")
+# %%
