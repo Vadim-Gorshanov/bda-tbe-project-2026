@@ -162,6 +162,14 @@ national_posterior = post_cases.values.reshape(-1, len(tbe))
 arviz.plot_ppc_rootogram(idata)
 
 # %%
+zeros_observed = (tbe["cases"] == 0).mean()
+zeros_predicted = (national_posterior == 0).mean(axis=1)
+
+lo, med, hi = np.quantile(zeros_predicted, [0.025, 0.5, 0.975])
+print(f"Share of county-years with zero cases: observed {zeros_observed:.1%}; "
+      f"model {med:.1%} (95% interval {lo:.1%} to {hi:.1%})")
+
+# %%
 national_posterior = (pd.DataFrame(post_cases.values.reshape(-1, len(tbe)).T, index=tbe["year"].values)
                       .groupby(level=0).sum())
 
