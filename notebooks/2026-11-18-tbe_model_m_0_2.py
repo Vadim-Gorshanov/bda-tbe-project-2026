@@ -169,6 +169,11 @@ lo, med, hi = np.quantile(zeros_predicted, [0.025, 0.5, 0.975])
 print(f"Share of county-years with zero cases: observed {zeros_observed:.1%}; "
       f"model {med:.1%} (95% interval {lo:.1%} to {hi:.1%})")
 
+# %% [markdown]
+# From the data, we see that:
+# - The prediction for number of `0` cases is correct
+# - The model does not predict the rather irregular nature of the higher counts (where we have 4 counties at around 50 but none around that
+
 # %%
 national_posterior = (pd.DataFrame(post_cases.values.reshape(-1, len(tbe)).T, index=tbe["year"].values)
                       .groupby(level=0).sum())
