@@ -101,7 +101,7 @@ for i in range(min(50, national_prior.shape[1])):
 ax.plot(national_prior.index, quantiles.loc[0.5], color="blue")
 ax.set_yscale("log")
 ax.set_xlabel("Year")
-ax.set_ylabel("Cases for the whole country")
+ax.set_ylabel("Annual cases for the whole country")
 
 # %% [markdown]
 # ## Model fitting
@@ -198,6 +198,17 @@ print(annual_covered)
 print(f"Years covered by 95% predictive interval: {annual_covered['covered'].sum()} / {len(annual_covered)}")
 annual_covered.to_csv("../data/m2_ppc_annual_totals.csv")
 
+# %% [markdown]
+# The saved baseline check shows a clear early-period mismatch: 1995 has 5
+# observed cases, below its 6--28 posterior predictive interval; 2000, 2001,
+# and 2002 have 42, 33, and 38 cases, respectively, above intervals 8--31,
+# 8--32, and 9--33. The linear time trend smooths over this historical
+# fluctuation. These are in-sample checks because the fitted posterior uses
+# these same years; they do not establish out-of-sample forecasting performance.
+# This pattern is a limitation worth discussing, but these four annual checks
+# alone are not sufficient reason to change the model specification.
+
+# %%
 _, ax = plt.subplots()
 ax.fill_between(
     national_posterior.index,
@@ -211,7 +222,7 @@ ax.plot(national_posterior.index, quantiles.loc[0.5], color="blue", label="Poste
 ax.plot(observed_by_year.index, observed_by_year.values, color="black", label="Observed")
 ax.set_yscale("log")
 ax.set_xlabel("Year")
-ax.set_ylabel("Cases for the whole country")
+ax.set_ylabel("Annual national cases")
 ax.grid()
 ax.legend()
 plt.gcf().savefig("../data/m2_ppc_annual_totals.png", dpi=180, bbox_inches="tight")
@@ -263,31 +274,34 @@ ax.errorbar(
 )
 ax.plot(x, observed_by_county[county_quantiles.columns], "k.", label="Observed")
 ax.set_xticks(x, county_quantiles.columns, rotation=90)
-ax.set_ylabel("Cases across observed years")
+ax.set_ylabel("Cumulative regional cases, 1995–2025")
 ax.legend()
 plt.gcf().savefig("../data/m2_ppc_regional_totals.png", dpi=180, bbox_inches="tight")
 
 # %% [markdown]
 # ## Prior sensitivity analysis
 #
-# Three alternative fits change one prior assumption at a time, leaving the
-# likelihood, formula, data, and offset fixed: a wider trend prior centered at
-# no growth; wider regional heterogeneity priors; and a dispersion prior with a
-# larger rate (favoring smaller Negative Binomial alpha and more overdispersion).
-# All priors remain proper. Baseline `idata` and `model` are retained unchanged.
+# Alternative fits change one prior assumption at a time, leaving the likelihood,
+# formula, data, and offset fixed. These are compared with the unchanged baseline.
+# The wider regional-SD case is an extreme prior-predictive stress test, not a
+# preferred or automatically plausible prior specification.
 
 # %%
 alternative_priors = {
-    "Trend wider, centered at 0%": {
+    "Trend SD wider, same mean (plausible alternative)": {
+        **priors,
+        "year_since_reference": bmb.Prior("Normal", mu=np.log(1.05), sigma=0.14),
+    },
+    "Trend mean 0% (plausible alternative)": {
         **priors,
         "year_since_reference": bmb.Prior("Normal", mu=0.0, sigma=0.14),
     },
-    "Regional SDs wider": {
+    "Regional SDs wider (stress test)": {
         **priors,
         "1|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=2.0)),
         "year_since_reference|area_short": bmb.Prior("Normal", mu=0, sigma=bmb.Prior("HalfNormal", sigma=0.14)),
     },
-    "More overdispersion": {
+    "More overdispersion (plausible alternative)": {
         **priors,
         "alpha": bmb.Prior("Exponential", lam=0.2),
     },
@@ -300,9 +314,13 @@ for fit_number, (label, fit_priors) in enumerate(alternative_priors.items(), sta
     print(f"\nFitting sensitivity model: {label}")
     sensitivity_model = bmb.Model(formula, tbe, family="negativebinomial", priors=fit_priors)
     sensitivity_model.build()
-    sensitivity_idata = sensitivity_model.fit(
-        draws=1000, tune=1000, chains=4, cores=1, blas_cores=None, random_seed=142 + fit_number
-    )
+    fit_kwargs = {
+        "draws": 1000, "tune": 1000, "chains": 4, "cores": 1,
+        "blas_cores": None, "random_seed": 142 + fit_number,
+    }
+    if label.startswith("More overdispersion"):
+        fit_kwargs["target_accept"] = 0.95
+    sensitivity_idata = sensitivity_model.fit(**fit_kwargs)
     alternative_models[label] = sensitivity_model
     alternative_idata[label] = sensitivity_idata
     fit_diagnostics[label] = sensitivity_idata
@@ -310,21 +328,47 @@ for fit_number, (label, fit_priors) in enumerate(alternative_priors.items(), sta
     print("Divergences:", int(sensitivity_idata["sample_stats"]["diverging"].sum()))
 
 # %% [markdown]
-# Prior predictive checks for the alternative specifications help reveal whether
-# the wider priors imply implausibly large counts before conditioning on data.
+# Prior predictive summaries include the baseline and every alternative.
+# Cumulative totals sum country-wide annual counts over 1995--2025; annual totals
+# are maxima across years within each simulated data set. Keeping these distinct
+# makes the very long-horizon scale of the regional-SD stress test visible.
 
 # %%
-alternative_prior_summaries = {}
+prior_predictive_sets = {"Baseline": prior_draws}
 for fit_number, (label, sensitivity_model) in enumerate(alternative_models.items(), start=1):
-    prior_idata = sensitivity_model.prior_predictive(draws=1000, random_seed=242 + fit_number)
+    prior_predictive_sets[label] = sensitivity_model.prior_predictive(
+        draws=1000, random_seed=242 + fit_number
+    )
+
+prior_summary_rows = []
+for label, prior_idata in prior_predictive_sets.items():
     prior_rep = prior_idata["prior_predictive"]["cases"].values.reshape(-1, len(tbe))
-    prior_annual = pd.DataFrame(prior_rep.T, index=tbe["year"].values).groupby(level=0).sum()
-    alternative_prior_summaries[label] = {
-        "median national total across years": float(prior_annual.sum(axis=0).median()),
-        "median maximum region-year count": float(np.median(prior_rep.max(axis=1))),
-        "median zero region-years": float(np.median((prior_rep == 0).sum(axis=1))),
-    }
-print(pd.DataFrame(alternative_prior_summaries).T)
+    annual_totals = pd.DataFrame(prior_rep.T, index=tbe["year"].values).groupby(level=0).sum()
+    cumulative_totals = annual_totals.sum(axis=0).to_numpy()
+    maximum_annual_totals = annual_totals.max(axis=0).to_numpy()
+    prior_summary_rows.append({
+        "prior": label,
+        "cumulative national cases 1995-2025, median": np.median(cumulative_totals),
+        "cumulative national cases 1995-2025, 95% lower": np.quantile(cumulative_totals, 0.025),
+        "cumulative national cases 1995-2025, 95% upper": np.quantile(cumulative_totals, 0.975),
+        "maximum annual national cases, median": np.median(maximum_annual_totals),
+        "maximum annual national cases, 95% lower": np.quantile(maximum_annual_totals, 0.025),
+        "maximum annual national cases, 95% upper": np.quantile(maximum_annual_totals, 0.975),
+        "observed cumulative national cases 1995-2025": tbe["cases"].sum(),
+    })
+prior_predictive_summary = pd.DataFrame(prior_summary_rows).set_index("prior")
+print(prior_predictive_summary)
+prior_predictive_summary.to_csv("../data/m2_prior_predictive_summary.csv")
+
+# %% [markdown]
+# The wider regional-SD setting is deliberately an extreme stress test. Large
+# regional intercept and slope deviations compound on the log-rate scale across
+# 31 years, so very large cumulative prior-predictive totals are a warning that
+# this is not a plausible default merely because the posterior can regularize
+# it. Judge it against the observed cumulative total printed in the same table.
+# The wider trend-SD prior that retains the baseline mean is the direct trend
+# sensitivity check; the zero-mean trend and dispersion alternatives are shown
+# separately so their assumptions are not conflated.
 
 # %% [markdown]
 # ### Posterior comparison and diagnostics
